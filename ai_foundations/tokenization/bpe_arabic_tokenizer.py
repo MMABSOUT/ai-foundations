@@ -19,11 +19,12 @@ This class is specifically designed and factorized for the AI Research
 Foundations curriculum's Challenge Lab 2.
 """
 
+import collections
 from collections.abc import Sequence
+import itertools
 import string
 
 from ai_foundations.tokenization.bpe_tokenizer import BPEWordTokenizer
-import tqdm
 
 
 class ArabicBPETokenizer(BPEWordTokenizer):
@@ -108,30 +109,53 @@ class ArabicBPETokenizer(BPEWordTokenizer):
       list of paragraphs (each tokenized as a list of word token lists) and
       vocabulary_set is the set of subword tokens after performing all merges.
     """
-    tokenized_corpus, vocabulary_set = self._tokenize_corpus(corpus)
+    if self.vocabulary is None:
+      vocabulary_set = {self.END_WORD}
+    else:
+      vocabulary_set = set(self.vocabulary[2:])
+
+    merge_ranks = self._get_merge_ranks()
+    word_cache = self._word_cache
+    split_word = self._split_word_cached
+
+    word_to_idx: dict[str, int] = {}
+    unique_words: list[list[str]] = []
+    word_freqs: list[int] = []
+    corpus_word_indices: list[list[int]] = []
+
+    for paragraph in corpus:
+      para_indices: list[int] = []
+      for word in paragraph.strip().split():
+        w_idx = word_to_idx.get(word)
+        if w_idx is None:
+          w_idx = len(unique_words)
+          word_to_idx[word] = w_idx
+          unique_words.append(split_word(word, merge_ranks, word_cache)[:])
+          word_freqs.append(1)
+          vocabulary_set.update(word)
+        else:
+          word_freqs[w_idx] += 1
+        para_indices.append(w_idx)
+      corpus_word_indices.append(para_indices)
 
     # Unset vocabulary and tokenized_corpus attributes to force refresh after
     # merging operation.
     self.vocabulary = None
     self.tokenized_corpus = None
 
-    for _ in (pbar := tqdm.tqdm(range(num_merges), unit="merges")):
-      next_pair_to_merge = self._find_next_pair_to_merge(tokenized_corpus)
+    self._run_incremental_bpe(
+        unique_words=unique_words,
+        word_freqs=word_freqs,
+        num_merges=num_merges,
+        merges=self.merges,
+        vocabulary=vocabulary_set,
+        postfix_vocab_size=False,
+    )
 
-      if next_pair_to_merge is None:
-        break
-
-      self.merges.append(next_pair_to_merge)
-      # Apply a merge operation to all occurrences of `next_pair_to_merge` in
-      # the tokenized corpus.
-      tokenized_corpus = self._apply_merge_to_tokenized_corpus(
-          tokenized_corpus=tokenized_corpus,
-          next_pair_to_merge=next_pair_to_merge,
-      )
-      vocabulary_set.add(next_pair_to_merge[0] + next_pair_to_merge[1])
-
-      pbar.set_postfix(num_merges=f"{len(self.merges):,}")
-
+    tokenized_corpus = [
+        [unique_words[w_idx][:] for w_idx in para_indices]
+        for para_indices in corpus_word_indices
+    ]
     return tokenized_corpus, vocabulary_set
 
   def _apply_merge_to_tokenized_corpus(
@@ -148,16 +172,11 @@ class ArabicBPETokenizer(BPEWordTokenizer):
     Returns:
       Updated tokenized corpus with the specified pair merged.
     """
-    # Apply merge to each token in each paragraph.
-    new_tokenized_corpus = []
-    for para_tokens in tokenized_corpus:
-      new_para_tokens = []
-      for word_tokens in para_tokens:
-        new_para_tokens.append(
-            self._merge_pairs_in_word(word_tokens, next_pair_to_merge)
-        )
-      new_tokenized_corpus.append(new_para_tokens)
-    return new_tokenized_corpus
+    merge_word = self._merge_pairs_in_word
+    return [
+        [merge_word(word_tokens, next_pair_to_merge) for word_tokens in para]
+        for para in tokenized_corpus
+    ]
 
   def _update_vocabulary(self, vocabulary_set: set[str]) -> None:
     """Updates the vocabulary with required characters and special tokens.
@@ -206,9 +225,13 @@ class ArabicBPETokenizer(BPEWordTokenizer):
     Returns:
       List of subword tokens that together form the original text.
     """
+    merge_ranks = self._get_merge_ranks()
+    word_cache = self._word_cache
     tokens = []
+    extend = tokens.extend
+    split_word = self._split_word_cached
     for word in text.strip().split():
-      tokens.extend(self._split_word(word))
+      extend(split_word(word, merge_ranks, word_cache))
     return tokens
 
   def _split_word(self, word: str) -> list[str]:
@@ -223,13 +246,8 @@ class ArabicBPETokenizer(BPEWordTokenizer):
     Returns:
       List of subword tokens that together form the original word.
     """
-    # Split the string into characters and add special END_WORD token.
-    subwords = list(word) + [self.END_WORD]
-
-    # Merge individual characters according to learned BPE merges.
-    for pair in self.merges:
-      subwords = self._merge_pairs_in_word(subwords, pair)
-    return subwords
+    merge_ranks = self._get_merge_ranks()
+    return self._split_word_cached(word, merge_ranks, self._word_cache)[:]
 
   def _find_next_pair_to_merge(
       self,
@@ -245,13 +263,14 @@ class ArabicBPETokenizer(BPEWordTokenizer):
       Tuple of the most frequent adjacent token pair, or None if no valid pairs
       are found.
     """
-    # Flatten corpus to single paragraph of words as tokens.
-    flat_corpus = []
+    pair_freqs = collections.Counter()
+    update = pair_freqs.update
+    pairwise = itertools.pairwise
     for tokenized_paragraph in tokenized_corpus:
-      flat_corpus.extend(tokenized_paragraph)
+      for word_tokens in tokenized_paragraph:
+        if len(word_tokens) >= 2:
+          update(pairwise(word_tokens))
 
-    # Find the most frequent pair of adjacent tokens.
-    pair_freqs = self._get_pair_frequencies(flat_corpus)
     if not pair_freqs:
       return None
     most_freq_pair, freq = pair_freqs.most_common(1)[0]
@@ -280,9 +299,6 @@ class ArabicBPETokenizer(BPEWordTokenizer):
     if isinstance(corpus, str):
       corpus = [corpus]
 
-    # List of lists of lists to store tokenized text corpus.
-    tokenized_corpus = []
-
     if self.vocabulary is None:
       vocabulary_set = {self.END_WORD}
     else:
@@ -290,11 +306,16 @@ class ArabicBPETokenizer(BPEWordTokenizer):
       # the beginning of the vocabulary.
       vocabulary_set = set(self.vocabulary[2:])
 
+    merge_ranks = self._get_merge_ranks()
+    word_cache = self._word_cache
+    split_word = self._split_word_cached
+    tokenized_corpus = []
     for paragraph in corpus:
       sentence_raw_tokens = []
       for word in paragraph.strip().split():
-        # Split the word into characters and add word boundary marker.
-        sentence_raw_tokens.append(self._split_word(word))
+        sentence_raw_tokens.append(
+            split_word(word, merge_ranks, word_cache)[:]
+        )
         vocabulary_set.update(word)
       tokenized_corpus.append(sentence_raw_tokens)
     return tokenized_corpus, vocabulary_set

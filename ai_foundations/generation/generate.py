@@ -110,20 +110,20 @@ def generate_text(
 
     x = jnp.array([x])
 
-    # Get predictions from the model.
-    y = model.predict(x, verbose="0")
+    # Call the model directly to avoid per-token model.predict() overhead.
+    y = model(x, training=False)
 
-    # Apply softmax to convert logits to probabilities.
-    probabilities = ops.softmax(y, axis=-1)
+    # Apply softmax only to the sampled position instead of the full sequence.
+    next_token_probs = ops.softmax(y[0, sample_index], axis=-1)
 
-    probs.append(probabilities[0][sample_index])
+    probs.append(next_token_probs)
 
     # Use greedy decoding or sampling based on sampling_mode.
     if sampling_mode == "greedy":
-      sample_token = greedy_decoding(probabilities[0][sample_index])
+      sample_token = greedy_decoding(next_token_probs)
     else:
       key, main_key = jax.random.split(main_key)
-      sample_token = sampling(probabilities[0][sample_index], key)
+      sample_token = sampling(next_token_probs, key)
 
     tokens_generated.append(sample_token)
     start_tokens.append(sample_token)
