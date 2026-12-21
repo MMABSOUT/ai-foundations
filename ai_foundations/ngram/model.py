@@ -89,20 +89,25 @@ class NGramModel:
     Args:
       dataset: A list of strings to train the model on.
     """
-    ngram_counts = DefaultDict(Counter)
+    ngram_counts: dict[tuple[str, ...], dict[str, int]] = {}
+    n = self.n
+    context_len = n - 1
+    tokenize = self.tokenize_function
 
     for text in dataset:
-      tokens = self.tokenize_function(text)
-      if len(tokens) < self.n:
+      tokens = tokenize(text)
+      if len(tokens) < n:
         continue  # Skip texts that are too short to form an n-gram.
 
-      # Iterate through the tokens to create n-grams.
-      for i in range(len(tokens) - self.n + 1):
-        ngram = tuple(tokens[i : i + self.n])
-        context = ngram[:-1]
-        next_token = ngram[-1]
-
-        ngram_counts[context][next_token] += 1
+      # Slide the context tuple instead of slicing lists and tuples per token.
+      context = tuple(tokens[:context_len])
+      for next_token in tokens[context_len:]:
+        next_counts = ngram_counts.get(context)
+        if next_counts is None:
+          ngram_counts[context] = {next_token: 1}
+        else:
+          next_counts[next_token] = next_counts.get(next_token, 0) + 1
+        context = context[1:] + (next_token,)
 
     if not ngram_counts:
       print(
@@ -111,14 +116,14 @@ class NGramModel:
       return
 
     # Calculate probabilities.
-    self.probabilities = DefaultDict(dict)
-
+    probabilities = DefaultDict(dict)
     for context, next_tokens in ngram_counts.items():
       context_total = sum(next_tokens.values())
-      for next_token, next_token_count in next_tokens.items():
-        self.probabilities[context][next_token] = (
-            next_token_count / context_total
-        )
+      probabilities[context] = {
+          next_token: next_token_count / context_total
+          for next_token, next_token_count in next_tokens.items()
+      }
+    self.probabilities = probabilities
 
   def generate(
       self,
@@ -145,7 +150,7 @@ class NGramModel:
     Returns:
       A string containing the prompt followed by the generated tokens.
     """
-    if sampling_mode not in ["random", "greedy"]:
+    if sampling_mode not in ("random", "greedy"):
       raise ValueError(
           f"Sampling mode {sampling_mode} is not supported. Supported options"
           " are 'random' and 'greedy'."
@@ -163,28 +168,40 @@ class NGramModel:
     # The context is the last n-1 tokens of the prompt.
     context = tuple(tokens[-(self.n - 1) :])
     generated_tokens = []
+    append = generated_tokens.append
+    probabilities = self.probabilities
+    is_random = sampling_mode == "random"
+    choices = random.choices
+    # Local per-call caches avoid stale state if self.probabilities is mutated.
+    random_cache: dict[tuple[str, ...], tuple[list[str], list[float]]] = {}
+    greedy_cache: dict[tuple[str, ...], str] = {}
 
     for _ in range(num_tokens_to_generate):
-      if context not in self.probabilities:
+      next_token_distribution = probabilities.get(context)
+      if not next_token_distribution:
         print(
             "⚠️ No valid continuation found. Change the prompt or"
             " try sampling another continuation.\n"
         )
         break
 
-      # Get the distribution of the next possible tokens.
-      next_token_distribution = self.probabilities[context]
-      possible_next_tokens = list(next_token_distribution.keys())
-      token_probabilities = list(next_token_distribution.values())
-
       # Choose the next token based on the learned probabilities.
-      if sampling_mode == "random":
-        next_token = random.choices(
-            possible_next_tokens, weights=token_probabilities, k=1
-        )[0]
+      if is_random:
+        cached = random_cache.get(context)
+        if cached is None:
+          possible_next_tokens = list(next_token_distribution.keys())
+          token_probabilities = list(next_token_distribution.values())
+          cached = (possible_next_tokens, token_probabilities)
+          random_cache[context] = cached
+        next_token = choices(cached[0], weights=cached[1], k=1)[0]
       else:
-        next_token = max(next_token_distribution.items(), key=lambda x: x[1])[0]
-      generated_tokens.append(next_token)
+        next_token = greedy_cache.get(context)
+        if next_token is None:
+          next_token = max(
+              next_token_distribution, key=next_token_distribution.get
+          )
+          greedy_cache[context] = next_token
+      append(next_token)
 
       # Update the context by sliding the window.
       context = context[1:] + (next_token,)
