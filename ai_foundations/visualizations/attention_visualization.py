@@ -91,15 +91,16 @@ def visualize_attention(
 
   _, ax = plt.subplots(figsize=figsize)
 
-  # Set up coordinates for token positions.
-  x_coords = jnp.linspace(0, n - 1, n)
+  # Set up coordinates for token positions on host to avoid per-element syncs.
+  x_coords = jax.device_get(jnp.linspace(0, n - 1, n))
+  weights_np = jax.device_get(attention_weights)
   y_output = 1.0  # Y-coordinate for output tokens (top).
   y_input = 0.0  # Y-coordinate for input tokens (bottom).
 
   # Display the input and output tokens.
   for i, token_str in enumerate(tokens):
     ax.text(
-        x_coords[i].item(),
+        float(x_coords[i]),
         y_output,
         token_str,
         ha="center",
@@ -108,7 +109,7 @@ def visualize_attention(
     )
   for i, token_str in enumerate(tokens_target):
     ax.text(
-        x_coords[i].item(),
+        float(x_coords[i]),
         y_input,
         token_str,
         ha="center",
@@ -116,12 +117,13 @@ def visualize_attention(
         fontsize=12,
     )
 
-  max_weight = jnp.max(attention_weights).item()
-  min_weight = jnp.min(attention_weights).item()
+  max_weight = float(weights_np.max())
+  min_weight = float(weights_np.min())
+  weights_are_constant = bool(jnp.isclose(max_weight, min_weight))
 
   # Avoid division by zero if all weights are identical using jnp.isclose.
-  if jnp.isclose(max_weight, min_weight):
-    thickness_scale = 0
+  if weights_are_constant:
+    thickness_scale = 0.0
     base_thickness = (min_line_thickness + max_line_thickness) / 2
   else:
     thickness_scale = (max_line_thickness - min_line_thickness) / (
@@ -133,12 +135,12 @@ def visualize_attention(
   start_index = 0 if show_all_weights else n - 1
 
   for i in range(start_index, n):
+    x_i = float(x_coords[i])
     for j in range(n):
-      weight = attention_weights[i, j].item()
-
-      if jnp.isclose(max_weight, min_weight):
+      if weights_are_constant:
         line_thickness = base_thickness
       else:
+        weight = float(weights_np[i, j])
         line_thickness = (
             base_thickness + (weight - min_weight) * thickness_scale
         )
@@ -147,7 +149,7 @@ def visualize_attention(
       color = "lightgray" if j == 0 else line_color
 
       line = plt.Line2D(
-          [x_coords[i], x_coords[j]],
+          [x_i, float(x_coords[j])],
           [y_output - 0.05, y_input + 0.05],  # Small offset for text clarity.
           color=color,
           linewidth=line_thickness,

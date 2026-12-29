@@ -50,6 +50,14 @@ class CustomMaskPadLoss(keras.losses.Loss):
   ):
     super().__init__(name="custom_mask_pad_loss", **kwargs)
     self.pad_token_id = pad_token_id
+    self._loss_fn = keras.losses.SparseCategoricalCrossentropy(
+        # The model's output is raw logits rather than a probability
+        # distribution.
+        from_logits=True,
+        ignore_class=self.pad_token_id,
+        # Average the loss across the batch size.
+        reduction="sum_over_batch_size",
+    )
 
   def call(self, y_true: jax.Array, y_pred: jax.Array) -> jax.Array:
     """Computes the custom loss.
@@ -65,14 +73,4 @@ class CustomMaskPadLoss(keras.losses.Loss):
     Returns:
       The computed loss.
     """
-    loss_fn = keras.losses.SparseCategoricalCrossentropy(
-        # The model's output is a probability distribution. If
-        # it is raw logit, this should be True.
-        from_logits=True,
-        ignore_class=self.pad_token_id,
-        # Average the loss across the batch size.
-        reduction="sum_over_batch_size",
-    )
-
-    loss = loss_fn(y_true, y_pred)
-    return loss
+    return self._loss_fn(y_true, y_pred)

@@ -73,14 +73,12 @@ class TextGenerator(keras.callbacks.Callback):
       logs: Logs from the training process.
     """
 
-    if self.model is None:
+    if self.model is None or (epoch + 1) % self.print_every != 0:
       return
 
     max_length = self.model.layers[0].output.shape[1]
     # Make a copy of the start tokens.
     start_tokens = list(self.start_tokens)
-    if (epoch + 1) % self.print_every != 0:
-      return
 
     num_tokens_generated = 0
     tokens_generated = []
@@ -104,15 +102,14 @@ class TextGenerator(keras.callbacks.Callback):
         x = start_tokens
 
       x = jnp.array([x])
-      y = self.model.predict(x, verbose=0)
+      # Call the model directly to avoid per-token model.predict() overhead.
+      y = self.model(x, training=False)
 
-      # Convert logits to probabilities using softmax.
-      probabilities = ops.softmax(y, axis=-1)
+      # Apply softmax only to the sampled position instead of the full sequence.
+      next_token_probs = ops.softmax(y[0, sample_index], axis=-1)
 
       key, main_key = jax.random.split(main_key)
-      sample_token = generation.random_decoding(
-          probabilities[0][sample_index], key
-      )
+      sample_token = generation.random_decoding(next_token_probs, key)
 
       tokens_generated.append(sample_token)
       start_tokens.append(sample_token)
