@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AI Foundations — Interactive Python Lab &amp; Curriculum</title>
+    <meta
+      name="description"
+      content="Run the pure-Python BPE word/Arabic tokenizers and N-gram language model from ai-foundations directly via Vercel Serverless Functions, and browse all course notebooks."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="header-inner">
+        <div class="brand">
+          <span class="brand-mark">AI Foundations</span>
+          <span class="brand-sub">stdlib python runtime</span>
+        </div>
+        <nav class="nav-tabs" aria-label="Workspace views">
+          <button
+            id="tab-bpe"
+            class="tab-btn is-active"
+            type="button"
+            data-tab="bpe"
+          >
+            BPE Tokenizer
+          </button>
+          <button
+            id="tab-ngram"
+            class="tab-btn"
+            type="button"
+            data-tab="ngram"
+          >
+            N-gram Model
+          </button>
+          <button
+            id="tab-curriculum"
+            class="tab-btn"
+            type="button"
+            data-tab="curriculum"
+          >
+            Curriculum
+          </button>
+        </nav>
+      </div>
+    </header>
+
+    <main class="page-shell">
+      <section class="hero">
+        <div class="hero-copy">
+          <h1>Language Modeling Building Blocks</h1>
+          <p class="lead">
+            Live serverless demos powered by the optimized pure-Python
+            <code>BPEWordTokenizer</code>, <code>ArabicBPETokenizer</code>, and
+            <code>NGramModel</code> modules, plus the full notebook catalog.
+          </p>
+        </div>
+        <div id="api-status" class="status-line" role="status">
+          Checking API…
+        </div>
+      </section>
+
+      <section id="panel-bpe" class="panel is-active" aria-labelledby="tab-bpe">
+        <div class="workspace-grid">
+          <form id="bpe-form" class="card">
+            <div class="card-header">
+              <h2>Train &amp; Encode</h2>
+              <div class="actions-row">
+                <button
+                  id="bpe-preset-en"
+                  class="btn-ghost"
+                  type="button"
+                >
+                  English sample
+                </button>
+                <button
+                  id="bpe-preset-ar"
+                  class="btn-ghost"
+                  type="button"
+                >
+                  Arabic sample
+                </button>
+              </div>
+            </div>
+
+            <div class="field-row">
+              <div class="field">
+                <label for="bpe-language">Tokenizer</label>
+                <select id="bpe-language">
+                  <option value="english">BPEWordTokenizer (English)</option>
+                  <option value="arabic">ArabicBPETokenizer (Arabic)</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="bpe-merges">Num merges (0–500)</label>
+                <input
+                  id="bpe-merges"
+                  type="number"
+                  min="0"
+                  max="500"
+                  value="80"
+                />
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="bpe-corpus">Training corpus</label>
+              <textarea id="bpe-corpus" rows="5"></textarea>
+            </div>
+
+            <div class="field">
+              <label for="bpe-text">Text to encode</label>
+              <input id="bpe-text" type="text" />
+            </div>
+
+            <div class="actions-row">
+              <button id="bpe-run" class="btn-primary" type="submit">
+                Run BPE
+              </button>
+            </div>
+            <div id="bpe-error" class="notice is-err" hidden></div>
+          </form>
+
+          <div class="card">
+            <div class="card-header">
+              <h2>Tokenization Output</h2>
+            </div>
+
+            <div class="metrics-strip">
+              <div class="metric">
+                <span class="metric-label">Learned Merges</span>
+                <span id="bpe-metric-merges" class="metric-value">—</span>
+              </div>
+              <div class="metric">
+                <span class="metric-label">Vocab Size</span>
+                <span id="bpe-metric-vocab" class="metric-value">—</span>
+              </div>
+              <div class="metric">
+                <span class="metric-label">Server Time</span>
+                <span id="bpe-metric-time" class="metric-value">—</span>
+              </div>
+            </div>
+
+            <h3>Subword Tokens &amp; IDs</h3>
+            <div id="bpe-tokens" class="token-stream">
+              <span class="empty-hint">Run BPE to inspect subword tokens.</span>
+            </div>
+
+            <h3>Decoded Text</h3>
+            <div id="bpe-decoded" class="mono-box"></div>
+
+            <h3>First Learned Merges</h3>
+            <div id="bpe-merges-list" class="merges-list">
+              <span class="empty-hint">Merge pairs appear here after training.</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="panel-ngram" class="panel" aria-labelledby="tab-ngram">
+        <div class="workspace-grid">
+          <form id="ngram-form" class="card">
+            <div class="card-header">
+              <h2>Estimate &amp; Generate</h2>
+              <button id="ngram-preset" class="btn-ghost" type="button">
+                Reset sample
+              </button>
+            </div>
+
+            <div class="field-row">
+              <div class="field">
+                <label for="ngram-n">Order (n)</label>
+                <input
+                  id="ngram-n"
+                  type="number"
+                  min="2"
+                  max="8"
+                  value="3"
+                />
+              </div>
+              <div class="field">
+                <label for="ngram-count">New tokens</label>
+                <input
+                  id="ngram-count"
+                  type="number"
+                  min="1"
+                  max="120"
+                  value="20"
+                />
+              </div>
+              <div class="field">
+                <label for="ngram-mode">Sampling</label>
+                <select id="ngram-mode">
+                  <option value="random">random</option>
+                  <option value="greedy">greedy</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="ngram-corpus">Training dataset (one document per line)</label>
+              <textarea id="ngram-corpus" rows="5"></textarea>
+            </div>
+
+            <div class="field-row">
+              <div class="field">
+                <label for="ngram-prompt">Prompt</label>
+                <input id="ngram-prompt" type="text" />
+              </div>
+              <div class="field">
+                <label for="ngram-seed">Seed (optional)</label>
+                <input
+                  id="ngram-seed"
+                  type="number"
+                  placeholder="Random"
+                />
+              </div>
+            </div>
+
+            <div class="actions-row">
+              <button id="ngram-run" class="btn-primary" type="submit">
+                Generate Text
+              </button>
+            </div>
+            <div id="ngram-error" class="notice is-err" hidden></div>
+          </form>
+
+          <div class="card">
+            <div class="card-header">
+              <h2>Continuation &amp; Distribution</h2>
+            </div>
+
+            <div class="metrics-strip">
+              <div class="metric">
+                <span class="metric-label">Contexts</span>
+                <span id="ngram-metric-contexts" class="metric-value">—</span>
+              </div>
+              <div class="metric">
+                <span class="metric-label">Train Time</span>
+                <span id="ngram-metric-train" class="metric-value">—</span>
+              </div>
+              <div class="metric">
+                <span class="metric-label">Generate Time</span>
+                <span id="ngram-metric-gen" class="metric-value">—</span>
+              </div>
+            </div>
+
+            <h3>Generated Output</h3>
+            <div id="ngram-output" class="mono-box"></div>
+            <div id="ngram-warning" class="notice is-warn" hidden></div>
+
+            <h3>Next-Token Probabilities (Prompt Context)</h3>
+            <div id="ngram-probs" class="prob-list">
+              <span class="empty-hint">
+                Generate text to view learned continuation probabilities.
+              </span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section
+        id="panel-curriculum"
+        class="panel"
+        aria-labelledby="tab-curriculum"
+      >
+        <div class="curriculum-toolbar">
+          <p id="curriculum-summary" class="lead">Loading course notebooks…</p>
+          <input
+            id="curriculum-search"
+            class="search-input"
+            type="text"
+            placeholder="Filter labs by title or filename…"
+            aria-label="Filter labs"
+          />
+        </div>
+        <div id="course-list" class="course-list"></div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <span>
+        Heavy ML dependencies (<code>jax</code>, <code>gemma</code>,
+        <code>keras</code>) are excluded from Vercel builds; full labs run in
+        Colab.
+      </span>
+      <a
+        href="https://github.com/MMABSOUT/ai-foundations"
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        MMABSOUT/ai-foundations on GitHub
+      </a>
+    </footer>
+
+    <script src="/app.js" defer></script>
+  </body>
+</html>

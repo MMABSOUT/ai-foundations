@@ -1,0 +1,369 @@
+{
+  "repository": "MMABSOUT/ai-foundations",
+  "courses": [
+    {
+      "id": "course_1",
+      "number": 1,
+      "title": "Build Your Own Small Language Model",
+      "notebooks": [
+        {
+          "path": "course_1/gdm_lab_1_1_create_your_own_probability_distribution.ipynb",
+          "filename": "gdm_lab_1_1_create_your_own_probability_distribution.ipynb",
+          "title": "Lab: Create Your Own Probability Distribution",
+          "github_url": "https://github.com/MMABSOUT/ai-foundations/blob/main/course_1/gdm_lab_1_1_create_your_own_probability_distribution.ipynb",
+          "colab_url": "https://colab.research.google.com/github/MMABSOUT/ai-foundations/blob/main/course_1/gdm_lab_1_1_create_your_own_probability_distribution.ipynb"
+        },
+        {
+          "path": "course_1/gdm_lab_1_2_experiment_with_n_gram_models.ipynb",
+          "filename": "gdm_lab_1_2_experiment_with_n_gram_models.ipynb",
+          "title": "Lab: Experiment with N-Gram Models",
+          "github_url": "https://github.com/MMABSOUT/ai-foundations/blob/main/course_1/gdm_lab_1_2_experiment_with_n_gram_models.ipynb",
+          "colab_url": "https://colab.research.google.com/github/MMABSOUT/ai-foundations/blob/main/course_1/gdm_lab_1_2_experiment_with_n_gram_models.ipynb"
+        },
+        {
+          "path": "course_1/gdm_lab_1_3_compare_n_gram_models_and_transformer_language_models.ipynb",
+          "filename": "gdm_lab_1_3_compare_n_gram_models_and_transformer_language_models.ipynb",
+          "title": "Lab: Compare N-Gram Models and Transformer Language Models",
+          "github_url": "https://github.com/MMABSOUT/ai-foundations/blob/main/course_1/gdm_lab_1_3_compare_n_gram_models_and_transformer_language_models.ipynb",
+          "colab_url": "https://colab.research.google.com/github/MMABSOUT/ai-foundations/blob/main/course_1/gdm_lab_1_3_compare_n_gram_models_and_transformer_language_models.ipynb"
+        },
+        {
+          "path": "course_1/gdm_lab_1_4_prepare_the_dataset_for_training_a_slm.ipynb",
+          "filename": "gdm_lab_1_4_prepare_the_dataset_for_training_a_slm.ipynb",
+          "title": "Lab: Prepare The Dataset For Training an SLM",
+          "github_url": "https://github.com/MMABSOUT/ai-foundations/blob/main/course_1/gdm_lab_1_4_prepare_the_dataset_for_training_a_slm.ipynb",
+          "colab_url": "https://colab.research.google.com/github/MMABSOUT/ai-foundations/blob/main/course_1/gdm_lab_1_4_prepare_the_dataset_for_training_a_slm.ipynb"
+        },
+        {
+          "path": "course_1/gdm_lab_1_5_train_your_own_small_language_model.ipynb",
+          "filename": "gdm_lab_1_5_train_your_own_small_language_model.ipynb",
+          "title": "Lab: Train Your Own Small Language Model",
+          "github_url": "https://github.com/MMABSOUT/ai-foundations/blob/main/course_1/gdm_lab_1_5_train_your_own_small_language_model.ipynb",
+          "colab_url": "https://colab.research.google.com/github/MMABSOUT/ai-foundations/blob/main/course_1/gdm_lab_1_5_train_your_own_small_language_model.ipynb"
+        }
+      ]
+    },
+    {
+      "id": "course_2",
+      "number": 2,
+      "title": "Represent Your Language Data",
+      "notebooks": [
+        {
+          "path": "course_2/gdm_lab_2_1_preprocess_data.ipynb",
+          "filename": "gdm_lab_2_1_preprocess_data.ipynb",
+          "title": "Lab: Preprocess Data",
+          "github_url": "https://github.com/MMABSOUT/ai-foundations/blob/main/course_2/gdm_lab_2_1_preprocess_data.ipynb",
+          "colab_url": "https://colab.research.google.com/github/MMABSOUT/ai-foundations/blob/main/course_2/gdm_lab_2_1_preprocess_data.ipynb"
+        },
+        {
+          "path": "course_2/gdm_lab_2_2_tokenize_texts_into_characters_and_words.ipynb",
+          "filename": "gdm_lab_2_2_tokenize_texts_into_characters_and_words.ipynb",
+          "title": "Lab: Tokenize Texts Into Characters and Words",
+          "github_url": "https://github.com/MMABSOUT/ai-foundations/blob/main/course_2/gdm_lab_2_2_tokenize_texts_into_characters_and_words.ipynb",
+          "colab_url": "https://colab.research.google.com/github/MMABSOUT/ai-foundations/blob/main/course_2/gdm_lab_2_2_tokenize_texts_into_characters_and_words.ipynb"
+        },
+        {
+          "path": "course_2/gdm_lab_2_3_tokenize_texts_into_subword_tokens.ipynb",
+          "filename": "gdm_lab_2_3_tokenize_texts_into_subword_tokens.ipynb",
+          "title": "Lab: Tokenize Texts into Subword Tokens",
+          "github_url": "https://github.com/MMABSOUT/ai-foundations/blob/main/course_2/gdm_lab_2_3_tokenize_texts_into_subword_tokens.ipynb",
+          "colab_url": "https://colab.research.google.com/github/MMABSOUT/ai-foundations/blob/main/course_2/gdm_lab_2_3_tokenize_texts_into_subword_tokens.ipynb"
+        },
+        {
+          "path": "course_2/gdm_lab_2_4_implement_a_bpe_tokenizer.ipynb",
+          "filename": "gdm_lab_2_4_implement_a_bpe_tokenizer.ipynb",
+          "title": "Lab: Implement a BPE Tokenizer",
+          "github_url": "https://github.com/MMABSOUT/ai-foundations/blob/main/course_2/gdm_lab_2_4_implement_a_bpe_tokenizer.ipynb",
+          "colab_url": "https://colab.research.google.com/github/MMABSOUT/ai-foundations/blob/main/course_2/gdm_lab_2_4_implement_a_bpe_tokenizer.ipynb"
+        },
+        {
+          "path": "course_2/gdm_lab_2_5_experiment_with_embeddings.ipynb",
+          "filename": "gdm_lab_2_5_experiment_with_embeddings.ipynb",
+          "title": "Lab: Experiment with Embeddings",
+          "github_url": "https://github.com/MMABSOUT/ai-foundations/blob/main/course_2/gdm_lab_2_5_experiment_with_embeddings.ipynb",
+          "colab_url": "https://colab.research.google.com/github/MMABSOUT/ai-foundations/blob/main/course_2/gdm_lab_2_5_experiment_with_embeddings.ipynb"
+        },
+        {
+          "path": "course_2/gdm_lab_2_6_train_an_slm_with_your_bpe_tokenizer.ipynb",
+          "filename": "gdm_lab_2_6_train_an_slm_with_your_bpe_tokenizer.ipynb",
+          "title": "Lab: Train an SLM with Your BPE Tokenizer",
+          "github_url": "https://github.com/MMABSOUT/ai-foundations/blob/main/course_2/gdm_lab_2_6_train_an_slm_with_your_bpe_tokenizer.ipynb",
+          "colab_url": "https://colab.research.google.com/github/MMABSOUT/ai-foundations/blob/main/course_2/gdm_lab_2_6_train_an_slm_with_your_bpe_tokenizer.ipynb"
+        }
+      ]
+    },
+    {
+      "id": "course_3",
+      "number": 3,
+      "title": "Design and Train Neural Networks",
+      "notebooks": [
+        {
+          "path": "course_3/gdm_lab_3_1_distinguish_between_signal_and_noise.ipynb",
+          "filename": "gdm_lab_3_1_distinguish_between_signal_and_noise.ipynb",
+          "title": "Lab: Distinguish Between Signal and Noise",
+          "github_url": "https://github.com/MMABSOUT/ai-foundations/blob/main/course_3/gdm_lab_3_1_distinguish_between_signal_and_noise.ipynb",
+          "colab_url": "https://colab.research.google.com/github/MMABSOUT/ai-foundations/blob/main/course_3/gdm_lab_3_1_distinguish_between_signal_and_noise.ipynb"
+        },
+        {
+          "path": "course_3/gdm_lab_3_2_make_predictions_with_a_single_layer_neural_network.ipynb",
+          "filename": "gdm_lab_3_2_make_predictions_with_a_single_layer_neural_network.ipynb",
+          "title": "Lab: Make Predictions with a Single-Layer Neural Network",
+          "github_url": "https://github.com/MMABSOUT/ai-foundations/blob/main/course_3/gdm_lab_3_2_make_predictions_with_a_single_layer_neural_network.ipynb",
+          "colab_url": "https://colab.research.google.com/github/MMABSOUT/ai-foundations/blob/main/course_3/gdm_lab_3_2_make_predictions_with_a_single_layer_neural_network.ipynb"
+        },
+        {
+          "path": "course_3/gdm_lab_3_3_separate_more_complex_data.ipynb",
+          "filename": "gdm_lab_3_3_separate_more_complex_data.ipynb",
+          "title": "Lab: Separate More Complex Data",
+          "github_url": "https://github.com/MMABSOUT/ai-foundations/blob/main/course_3/gdm_lab_3_3_separate_more_complex_data.ipynb",
+          "colab_url": "https://colab.research.google.com/github/MMABSOUT/ai-foundations/blob/main/course_3/gdm_lab_3_3_separate_more_complex_data.ipynb"
+        },
+        {
+          "path": "course_3/gdm_lab_3_4_design_your_own_mlp.ipynb",
+          "filename": "gdm_lab_3_4_design_your_own_mlp.ipynb",
+          "title": "Lab: Design Your Own MLP",
+          "github_url": "https://github.com/MMABSOUT/ai-foundations/blob/main/course_3/gdm_lab_3_4_design_your_own_mlp.ipynb",
+          "colab_url": "https://colab.research.google.com/github/MMABSOUT/ai-foundations/blob/main/course_3/gdm_lab_3_4_design_your_own_mlp.ipynb"
+        },
+        {
+          "path": "course_3/gdm_lab_3_5_tune_hyperparameters.ipynb",
+          "filename": "gdm_lab_3_5_tune_hyperparameters.ipynb",
+          "title": "Lab: Tune Hyperparameters",
+          "github_url": "https://github.com/MMABSOUT/ai-foundations/blob/main/course_3/gdm_lab_3_5_tune_hyperparameters.ipynb",
+          "colab_url": "https://colab.research.google.com/github/MMABSOUT/ai-foundations/blob/main/course_3/gdm_lab_3_5_tune_hyperparameters.ipynb"
+        },
+        {
+          "path": "course_3/gdm_lab_3_6_mitigate_overfitting.ipynb",
+          "filename": "gdm_lab_3_6_mitigate_overfitting.ipynb",
+          "title": "Lab: Mitigate Overfitting",
+          "github_url": "https://github.com/MMABSOUT/ai-foundations/blob/main/course_3/gdm_lab_3_6_mitigate_overfitting.ipynb",
+          "colab_url": "https://colab.research.google.com/github/MMABSOUT/ai-foundations/blob/main/course_3/gdm_lab_3_6_mitigate_overfitting.ipynb"
+        },
+        {
+          "path": "course_3/gdm_lab_3_7_gradients.ipynb",
+          "filename": "gdm_lab_3_7_gradients.ipynb",
+          "title": "Lab: Gradients",
+          "github_url": "https://github.com/MMABSOUT/ai-foundations/blob/main/course_3/gdm_lab_3_7_gradients.ipynb",
+          "colab_url": "https://colab.research.google.com/github/MMABSOUT/ai-foundations/blob/main/course_3/gdm_lab_3_7_gradients.ipynb"
+        },
+        {
+          "path": "course_3/gdm_lab_3_8_train_your_model_with_keras.ipynb",
+          "filename": "gdm_lab_3_8_train_your_model_with_keras.ipynb",
+          "title": "Lab: Train Your Model with Keras",
+          "github_url": "https://github.com/MMABSOUT/ai-foundations/blob/main/course_3/gdm_lab_3_8_train_your_model_with_keras.ipynb",
+          "colab_url": "https://colab.research.google.com/github/MMABSOUT/ai-foundations/blob/main/course_3/gdm_lab_3_8_train_your_model_with_keras.ipynb"
+        }
+      ]
+    },
+    {
+      "id": "course_4",
+      "number": 4,
+      "title": "Discover the Transformer Architecture",
+      "notebooks": [
+        {
+          "path": "course_4/gdm_lab_4_1_attention_visualization.ipynb",
+          "filename": "gdm_lab_4_1_attention_visualization.ipynb",
+          "title": "Lab: Visualizing Attention Weights",
+          "github_url": "https://github.com/MMABSOUT/ai-foundations/blob/main/course_4/gdm_lab_4_1_attention_visualization.ipynb",
+          "colab_url": "https://colab.research.google.com/github/MMABSOUT/ai-foundations/blob/main/course_4/gdm_lab_4_1_attention_visualization.ipynb"
+        },
+        {
+          "path": "course_4/gdm_lab_4_2_implement_attention_equation.ipynb",
+          "filename": "gdm_lab_4_2_implement_attention_equation.ipynb",
+          "title": "Lab: Implement the Attention Equation",
+          "github_url": "https://github.com/MMABSOUT/ai-foundations/blob/main/course_4/gdm_lab_4_2_implement_attention_equation.ipynb",
+          "colab_url": "https://colab.research.google.com/github/MMABSOUT/ai-foundations/blob/main/course_4/gdm_lab_4_2_implement_attention_equation.ipynb"
+        },
+        {
+          "path": "course_4/gdm_lab_4_3_implement_attention_equation_2.ipynb",
+          "filename": "gdm_lab_4_3_implement_attention_equation_2.ipynb",
+          "title": "Lab: Implement Masked Multi-Head Attention",
+          "github_url": "https://github.com/MMABSOUT/ai-foundations/blob/main/course_4/gdm_lab_4_3_implement_attention_equation_2.ipynb",
+          "colab_url": "https://colab.research.google.com/github/MMABSOUT/ai-foundations/blob/main/course_4/gdm_lab_4_3_implement_attention_equation_2.ipynb"
+        },
+        {
+          "path": "course_4/gdm_lab_4_4_positional_embeddings.ipynb",
+          "filename": "gdm_lab_4_4_positional_embeddings.ipynb",
+          "title": "Lab: Positional Embeddings",
+          "github_url": "https://github.com/MMABSOUT/ai-foundations/blob/main/course_4/gdm_lab_4_4_positional_embeddings.ipynb",
+          "colab_url": "https://colab.research.google.com/github/MMABSOUT/ai-foundations/blob/main/course_4/gdm_lab_4_4_positional_embeddings.ipynb"
+        },
+        {
+          "path": "course_4/gdm_lab_4_5_reflection_on_trainable_parameters.ipynb",
+          "filename": "gdm_lab_4_5_reflection_on_trainable_parameters.ipynb",
+          "title": "Lab: Trainable Parameters in the Transformer Model",
+          "github_url": "https://github.com/MMABSOUT/ai-foundations/blob/main/course_4/gdm_lab_4_5_reflection_on_trainable_parameters.ipynb",
+          "colab_url": "https://colab.research.google.com/github/MMABSOUT/ai-foundations/blob/main/course_4/gdm_lab_4_5_reflection_on_trainable_parameters.ipynb"
+        }
+      ]
+    },
+    {
+      "id": "course_5",
+      "number": 5,
+      "title": "Finetune Your Model",
+      "notebooks": [
+        {
+          "path": "course_5/gdm_lab_5_1_prompt_your_slm_with_questions.ipynb",
+          "filename": "gdm_lab_5_1_prompt_your_slm_with_questions.ipynb",
+          "title": "Lab: Prompt Your SLM with Questions",
+          "github_url": "https://github.com/MMABSOUT/ai-foundations/blob/main/course_5/gdm_lab_5_1_prompt_your_slm_with_questions.ipynb",
+          "colab_url": "https://colab.research.google.com/github/MMABSOUT/ai-foundations/blob/main/course_5/gdm_lab_5_1_prompt_your_slm_with_questions.ipynb"
+        },
+        {
+          "path": "course_5/gdm_lab_5_2_format_text_for_turn_based_dialogue.ipynb",
+          "filename": "gdm_lab_5_2_format_text_for_turn_based_dialogue.ipynb",
+          "title": "Lab: Format Text for Turn-Based Dialogue",
+          "github_url": "https://github.com/MMABSOUT/ai-foundations/blob/main/course_5/gdm_lab_5_2_format_text_for_turn_based_dialogue.ipynb",
+          "colab_url": "https://colab.research.google.com/github/MMABSOUT/ai-foundations/blob/main/course_5/gdm_lab_5_2_format_text_for_turn_based_dialogue.ipynb"
+        },
+        {
+          "path": "course_5/gdm_lab_5_3_fine_tune_all_parameters_of_your_slm.ipynb",
+          "filename": "gdm_lab_5_3_fine_tune_all_parameters_of_your_slm.ipynb",
+          "title": "Lab: Fine-Tune All The Parameters of Your SLM",
+          "github_url": "https://github.com/MMABSOUT/ai-foundations/blob/main/course_5/gdm_lab_5_3_fine_tune_all_parameters_of_your_slm.ipynb",
+          "colab_url": "https://colab.research.google.com/github/MMABSOUT/ai-foundations/blob/main/course_5/gdm_lab_5_3_fine_tune_all_parameters_of_your_slm.ipynb"
+        },
+        {
+          "path": "course_5/gdm_lab_5_4_full_parameter_fine_tuning_of_gemma.ipynb",
+          "filename": "gdm_lab_5_4_full_parameter_fine_tuning_of_gemma.ipynb",
+          "title": "Lab: Full-Parameter Fine-Tuning of Gemma",
+          "github_url": "https://github.com/MMABSOUT/ai-foundations/blob/main/course_5/gdm_lab_5_4_full_parameter_fine_tuning_of_gemma.ipynb",
+          "colab_url": "https://colab.research.google.com/github/MMABSOUT/ai-foundations/blob/main/course_5/gdm_lab_5_4_full_parameter_fine_tuning_of_gemma.ipynb"
+        },
+        {
+          "path": "course_5/gdm_lab_5_5_implement_lora_for_parameter_efficient_fine_tuning.ipynb",
+          "filename": "gdm_lab_5_5_implement_lora_for_parameter_efficient_fine_tuning.ipynb",
+          "title": "Lab: Implement LoRA for Parameter-Efficient Fine-Tuning",
+          "github_url": "https://github.com/MMABSOUT/ai-foundations/blob/main/course_5/gdm_lab_5_5_implement_lora_for_parameter_efficient_fine_tuning.ipynb",
+          "colab_url": "https://colab.research.google.com/github/MMABSOUT/ai-foundations/blob/main/course_5/gdm_lab_5_5_implement_lora_for_parameter_efficient_fine_tuning.ipynb"
+        },
+        {
+          "path": "course_5/gdm_lab_5_6_fine_tune_gemma_with_lora.ipynb",
+          "filename": "gdm_lab_5_6_fine_tune_gemma_with_lora.ipynb",
+          "title": "Lab: Fine-Tune Gemma with LoRA",
+          "github_url": "https://github.com/MMABSOUT/ai-foundations/blob/main/course_5/gdm_lab_5_6_fine_tune_gemma_with_lora.ipynb",
+          "colab_url": "https://colab.research.google.com/github/MMABSOUT/ai-foundations/blob/main/course_5/gdm_lab_5_6_fine_tune_gemma_with_lora.ipynb"
+        }
+      ]
+    },
+    {
+      "id": "course_7",
+      "number": 7,
+      "title": "Accelerate Your Model",
+      "notebooks": [
+        {
+          "path": "course_7/gdm_lab_7_1_compare_models_of_different_sizes.ipynb",
+          "filename": "gdm_lab_7_1_compare_models_of_different_sizes.ipynb",
+          "title": "Lab: Compare Models of Different Sizes",
+          "github_url": "https://github.com/MMABSOUT/ai-foundations/blob/main/course_7/gdm_lab_7_1_compare_models_of_different_sizes.ipynb",
+          "colab_url": "https://colab.research.google.com/github/MMABSOUT/ai-foundations/blob/main/course_7/gdm_lab_7_1_compare_models_of_different_sizes.ipynb"
+        },
+        {
+          "path": "course_7/gdm_lab_7_2_estimate_training_flops.ipynb",
+          "filename": "gdm_lab_7_2_estimate_training_flops.ipynb",
+          "title": "Lab: Estimate Training FLOPs",
+          "github_url": "https://github.com/MMABSOUT/ai-foundations/blob/main/course_7/gdm_lab_7_2_estimate_training_flops.ipynb",
+          "colab_url": "https://colab.research.google.com/github/MMABSOUT/ai-foundations/blob/main/course_7/gdm_lab_7_2_estimate_training_flops.ipynb"
+        },
+        {
+          "path": "course_7/gdm_lab_7_3_hitting_a_wall.ipynb",
+          "filename": "gdm_lab_7_3_hitting_a_wall.ipynb",
+          "title": "Lab: Hitting a Wall",
+          "github_url": "https://github.com/MMABSOUT/ai-foundations/blob/main/course_7/gdm_lab_7_3_hitting_a_wall.ipynb",
+          "colab_url": "https://colab.research.google.com/github/MMABSOUT/ai-foundations/blob/main/course_7/gdm_lab_7_3_hitting_a_wall.ipynb"
+        },
+        {
+          "path": "course_7/gdm_lab_7_4_estimate_gpu_memory.ipynb",
+          "filename": "gdm_lab_7_4_estimate_gpu_memory.ipynb",
+          "title": "Lab: Estimate GPU Memory",
+          "github_url": "https://github.com/MMABSOUT/ai-foundations/blob/main/course_7/gdm_lab_7_4_estimate_gpu_memory.ipynb",
+          "colab_url": "https://colab.research.google.com/github/MMABSOUT/ai-foundations/blob/main/course_7/gdm_lab_7_4_estimate_gpu_memory.ipynb"
+        },
+        {
+          "path": "course_7/gdm_lab_7_5_fine_tune_a_model_with_bfloat16.ipynb",
+          "filename": "gdm_lab_7_5_fine_tune_a_model_with_bfloat16.ipynb",
+          "title": "Lab: Fine-Tune a Model with bfloat16",
+          "github_url": "https://github.com/MMABSOUT/ai-foundations/blob/main/course_7/gdm_lab_7_5_fine_tune_a_model_with_bfloat16.ipynb",
+          "colab_url": "https://colab.research.google.com/github/MMABSOUT/ai-foundations/blob/main/course_7/gdm_lab_7_5_fine_tune_a_model_with_bfloat16.ipynb"
+        },
+        {
+          "path": "course_7/gdm_lab_7_6_apply_gradient_accumulation.ipynb",
+          "filename": "gdm_lab_7_6_apply_gradient_accumulation.ipynb",
+          "title": "Lab: Apply Gradient Accumulation",
+          "github_url": "https://github.com/MMABSOUT/ai-foundations/blob/main/course_7/gdm_lab_7_6_apply_gradient_accumulation.ipynb",
+          "colab_url": "https://colab.research.google.com/github/MMABSOUT/ai-foundations/blob/main/course_7/gdm_lab_7_6_apply_gradient_accumulation.ipynb"
+        }
+      ]
+    },
+    {
+      "id": "course_8",
+      "number": 8,
+      "title": "Capstone: Develop Your Model for Real-World Impact",
+      "notebooks": [
+        {
+          "path": "course_8/gdm_lab_8_1_classification_worked_example.ipynb",
+          "filename": "gdm_lab_8_1_classification_worked_example.ipynb",
+          "title": "Lab: Inspect Classification Data",
+          "github_url": "https://github.com/MMABSOUT/ai-foundations/blob/main/course_8/gdm_lab_8_1_classification_worked_example.ipynb",
+          "colab_url": "https://colab.research.google.com/github/MMABSOUT/ai-foundations/blob/main/course_8/gdm_lab_8_1_classification_worked_example.ipynb"
+        },
+        {
+          "path": "course_8/gdm_lab_8_2_classification_stage_2_prepare_your_data_for_building_your_model.ipynb",
+          "filename": "gdm_lab_8_2_classification_stage_2_prepare_your_data_for_building_your_model.ipynb",
+          "title": "Lab: Prepare your Data for Building a Classification Model",
+          "github_url": "https://github.com/MMABSOUT/ai-foundations/blob/main/course_8/gdm_lab_8_2_classification_stage_2_prepare_your_data_for_building_your_model.ipynb",
+          "colab_url": "https://colab.research.google.com/github/MMABSOUT/ai-foundations/blob/main/course_8/gdm_lab_8_2_classification_stage_2_prepare_your_data_for_building_your_model.ipynb"
+        },
+        {
+          "path": "course_8/gdm_lab_8_3_classification_stage_3_train_and_evaluate_your_model.ipynb",
+          "filename": "gdm_lab_8_3_classification_stage_3_train_and_evaluate_your_model.ipynb",
+          "title": "Lab: Train and Evaluate your Classification Model",
+          "github_url": "https://github.com/MMABSOUT/ai-foundations/blob/main/course_8/gdm_lab_8_3_classification_stage_3_train_and_evaluate_your_model.ipynb",
+          "colab_url": "https://colab.research.google.com/github/MMABSOUT/ai-foundations/blob/main/course_8/gdm_lab_8_3_classification_stage_3_train_and_evaluate_your_model.ipynb"
+        },
+        {
+          "path": "course_8/gdm_lab_8_4_summarization_worked_example.ipynb",
+          "filename": "gdm_lab_8_4_summarization_worked_example.ipynb",
+          "title": "Lab: Inspect Summarization Data",
+          "github_url": "https://github.com/MMABSOUT/ai-foundations/blob/main/course_8/gdm_lab_8_4_summarization_worked_example.ipynb",
+          "colab_url": "https://colab.research.google.com/github/MMABSOUT/ai-foundations/blob/main/course_8/gdm_lab_8_4_summarization_worked_example.ipynb"
+        },
+        {
+          "path": "course_8/gdm_lab_8_5_summarization_stage_2_prepare_your_data_for_building_your_model.ipynb",
+          "filename": "gdm_lab_8_5_summarization_stage_2_prepare_your_data_for_building_your_model.ipynb",
+          "title": "Lab: Prepare your Data for Building a Text Summarization Model",
+          "github_url": "https://github.com/MMABSOUT/ai-foundations/blob/main/course_8/gdm_lab_8_5_summarization_stage_2_prepare_your_data_for_building_your_model.ipynb",
+          "colab_url": "https://colab.research.google.com/github/MMABSOUT/ai-foundations/blob/main/course_8/gdm_lab_8_5_summarization_stage_2_prepare_your_data_for_building_your_model.ipynb"
+        },
+        {
+          "path": "course_8/gdm_lab_8_6_summarization_stage_3_train_and_evaluate_your_model.ipynb",
+          "filename": "gdm_lab_8_6_summarization_stage_3_train_and_evaluate_your_model.ipynb",
+          "title": "Lab: Train and Evaluate your Text Summarization Model",
+          "github_url": "https://github.com/MMABSOUT/ai-foundations/blob/main/course_8/gdm_lab_8_6_summarization_stage_3_train_and_evaluate_your_model.ipynb",
+          "colab_url": "https://colab.research.google.com/github/MMABSOUT/ai-foundations/blob/main/course_8/gdm_lab_8_6_summarization_stage_3_train_and_evaluate_your_model.ipynb"
+        },
+        {
+          "path": "course_8/gdm_lab_8_7_conversation_worked_example.ipynb",
+          "filename": "gdm_lab_8_7_conversation_worked_example.ipynb",
+          "title": "Lab: Data Generation for Conversational Model",
+          "github_url": "https://github.com/MMABSOUT/ai-foundations/blob/main/course_8/gdm_lab_8_7_conversation_worked_example.ipynb",
+          "colab_url": "https://colab.research.google.com/github/MMABSOUT/ai-foundations/blob/main/course_8/gdm_lab_8_7_conversation_worked_example.ipynb"
+        },
+        {
+          "path": "course_8/gdm_lab_8_8_conversation_stage_2_prepare_your_data_for_building_your_model.ipynb",
+          "filename": "gdm_lab_8_8_conversation_stage_2_prepare_your_data_for_building_your_model.ipynb",
+          "title": "Lab: Prepare your Data for Building a Conversational Model",
+          "github_url": "https://github.com/MMABSOUT/ai-foundations/blob/main/course_8/gdm_lab_8_8_conversation_stage_2_prepare_your_data_for_building_your_model.ipynb",
+          "colab_url": "https://colab.research.google.com/github/MMABSOUT/ai-foundations/blob/main/course_8/gdm_lab_8_8_conversation_stage_2_prepare_your_data_for_building_your_model.ipynb"
+        },
+        {
+          "path": "course_8/gdm_lab_8_9_conversation_stage_3_train_and_evaluate_your_model.ipynb",
+          "filename": "gdm_lab_8_9_conversation_stage_3_train_and_evaluate_your_model.ipynb",
+          "title": "Lab: Train and Evaluate your Conversational Model",
+          "github_url": "https://github.com/MMABSOUT/ai-foundations/blob/main/course_8/gdm_lab_8_9_conversation_stage_3_train_and_evaluate_your_model.ipynb",
+          "colab_url": "https://colab.research.google.com/github/MMABSOUT/ai-foundations/blob/main/course_8/gdm_lab_8_9_conversation_stage_3_train_and_evaluate_your_model.ipynb"
+        }
+      ]
+    }
+  ]
+}

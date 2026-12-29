@@ -1,0 +1,2 @@
+# Pure Python stdlib only — heavy ML packages (jax, gemma, keras, flax) from
+# the repository root pyproject.toml are intentionally excluded for Vercel.
